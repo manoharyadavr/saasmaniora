@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS CRM - WhatsApp Outreach</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Ionicons for modern icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Navigation -->
+        <nav class="sidebar">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <ion-icon name="flash-outline"></ion-icon>
+                </div>
+                <h1>SaaS<span>Maniora</span></h1>
+            </div>
+
+            <div class="nav-links">
+                <a href="#" class="active" id="leadsNav" onclick="switchView('leads')">
+                    <ion-icon name="people-outline"></ion-icon>
+                    <span>Leads Dashboard</span>
+                </a>
+                <a href="#" id="settingsNav" onclick="switchView('settings')">
+                    <ion-icon name="settings-outline"></ion-icon>
+                    <span>Settings</span>
+                </a>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="lang-toggle" id="langToggle">
+                    <span class="active" id="en-btn">EN</span>
+                    <span id="te-btn">TE</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar">
+                    <ion-icon name="search-outline"></ion-icon>
+                    <input type="text" id="searchInput" placeholder="Search businesses, categories..."
+                        data-tr-placeholder="searchPlaceholder">
+                </div>
+                <div class="stats-overview">
+                    <div class="stat-item">
+                        <span class="label" data-tr="totalLeads">Total Leads</span>
+                        <span class="value" id="totalCount">0</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="label" data-tr="contacted">Contacted</span>
+                        <span class="value success" id="contactedCount">0</span>
+                    </div>
+                </div>
+            </header>
+
+            <div id="leadsView" class="view-section active">
+                <section class="filters-section">
+                    <div class="filter-group">
+                        <label data-tr="filterCategory">Category</label>
+                        <select id="categoryFilter">
+                            <option value="all" data-tr="allCategories">All Categories</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label data-tr="filterStatus">Status</label>
+                        <select id="statusFilter">
+                            <option value="all" data-tr="allStatus">All Leads</option>
+                            <option value="not_sent" data-tr="notSent">Not Messaged Yet</option>
+                            <option value="sent" data-tr="sent">Already Contacted</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label data-tr="filterWebsite">Website</label>
+                        <select id="websiteFilter">
+                            <option value="all" data-tr="allWebsites">All Leads</option>
+                            <option value="yes" data-tr="withWebsite">Has Website</option>
+                            <option value="no" data-tr="withoutWebsite">No Website</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label data-tr="sortBy">Sort By</label>
+                        <select id="sortFilter">
+                            <option value="none">Default</option>
+                            <option value="date_new" data-tr="sortDateNew">Newest Contacted</option>
+                            <option value="date_old" data-tr="sortDateOld">Oldest Contacted</option>
+                            <option value="name" data-tr="sortName">Business Name (A-Z)</option>
+                            <option value="website_yes" data-tr="sortHasWebsite">Has Website</option>
+                            <option value="website_no" data-tr="sortNoWebsite">No Website</option>
+                        </select>
+                    </div>
+                    <div class="filter-group template-group">
+                        <label data-tr="messageTemplate">Message Template</label>
+                        <select id="templateSelector">
+                            <option value="default" data-tr="templateDefault">Standard Greeting</option>
+                            <option value="enquiry" data-tr="templateEnquiry">Business Enquiry</option>
+                            <option value="partnership" data-tr="templatePartnership">Partnership Proposal</option>
+                        </select>
+                    </div>
+                </section>
+
+                <div class="loader-overlay" id="loaderOverlay">
+                    <div class="loader-container">
+                        <div class="loader"></div>
+                        <p>Gathering your leads...</p>
+                    </div>
+                </div>
+
+                <div class="leads-container" id="leadsGrid">
+                    <!-- Leads will be injected here -->
+                </div>
+            </div>
+
+            <div id="settingsView" class="view-section">
+                <div class="settings-card">
+                    <h2 data-tr="configuration">Database Configuration</h2>
+                    <p class="settings-intro">Configure your Google Sheets and Apps Script connection here.</p>
+
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label>Google Sheet ID</label>
+                            <input type="text" id="sheetIdInput" placeholder="e.g. 1-YOUR_ACTUAL_SHEET_ID_HERE">
+                            <small>Found in your Google Sheet URL</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Sheet Tab Name</label>
+                            <input type="text" id="sheetTabInput" placeholder="e.g. Sheet1">
+                            <small>Case-sensitive! Usually 'Sheet1'</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Apps Script Web App URL</label>
+                            <input type="text" id="scriptUrlInput"
+                                placeholder="https://script.google.com/macros/s/.../exec">
+                            <small>Needed for marking messages as "Sent"</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>User Name (For Templates)</label>
+                            <input type="text" id="userNameInput" placeholder="e.g. Mani">
+                        </div>
+
+                        <button class="btn btn-primary" onclick="saveSettings()">
+                            <ion-icon name="save-outline"></ion-icon>
+                            <span>Save Configuration</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- WhatsApp Preview Modal (Subtle toast or mini overlay could work too) -->
+
+    <script src="script.js"></script>
+</body>
+
+</html>
